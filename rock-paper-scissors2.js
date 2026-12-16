@@ -1,5 +1,8 @@
 let humanScore = 0;
 let computerScore = 0;
+const winnerScore = 5;
+
+
 
 function scoreBoard(humanScore,computerScore){
   document.querySelector("humanResults").textContent = humanScore;
@@ -9,39 +12,62 @@ function scoreBoard(humanScore,computerScore){
 
 playGame = true
 
+const humanScoreContainer = document.querySelector("#humanScoreContainer");
+humanScoreContainer.style.backgroundColor = "blue";
+
+
+const humanResults = document.createElement("humanResults");
+
+humanResults.classList.add("humanResults")
+humanResults.textContent = humanScore;
+humanResults.style.color = "white"
+humanScoreContainer.appendChild(humanResults)
+
+const computerScoreContainer = document.querySelector("#computerScoreContainer");
+computerScoreContainer.style.backgroundColor = "purple";
+
+
+
+
+const computerResults = document.createElement("computerResults");
+computerResults.classList.add("computerResults")
+computerResults.textContent = computerScore;
+computerResults.style.color = "yellow";
+
+computerScoreContainer.appendChild(computerResults);
+
+const roundWinnerContainer = document.querySelector("#roundWinnerContainer");
+roundWinnerContainer.style.backgroundColor = "green";
+
+const roundResults = document.createElement("roundResults");
+roundResults.classList.add("roundResults");
+roundResults.style.color = "white"
+
+roundWinnerContainer.appendChild(roundResults)
 
 function playGame(){
- humanScore === 0;
- computerScore === 0;
- 
-
 for (let i = 0;i <= 5; i++){
-   if (i > 5)
-      break;
+   if (i = 5) 
+      break; 
    const humanSelection = getHumanChoice();
    const computerSelection = getComputerChoice();
    playRound(humanSelection,computerSelection)
-
  }
- if(humanScore > computerScore){
-   console.log("You Win!")
-  } else if(computerScore > humanScore){
-   console.log("You Lose..")
-  } else
-   console.log("No Winner.")
 }
+
 const log = document.querySelector("#log");
 
 const buttons = document.querySelectorAll('.choice-btn')
+const resetButton = document.getElementById("resetButton")
 
 const startButton = document.getElementById("startButton")
 startButton.addEventListener('click', () =>{
    alert("Let's Play!")
-   playGame = false;
-   
+  buttons.forEach(button => {
+   button.disabled = false
+  })
+   startButton.disabled = true;
 })
-
-
 
 buttons.forEach(button =>{
    button.addEventListener('click', () =>{
@@ -50,6 +76,8 @@ buttons.forEach(button =>{
       playRound(humanSelection,computerSelection)
    })
 })
+
+
 
 
 
@@ -94,61 +122,58 @@ function getComputerChoice(){
 
 
 function playRound(humanChoice,computerChoice){
-   if(humanScore < 5 || computerScore < 5){
+   if(humanScore < 5 && computerScore < 5){
    if (humanChoice === computerChoice) {
-     console.log("It is a tie!")
-   } if (humanChoice === "rock" && computerChoice === "scissors" ){
-      console.log("You Win!, Rock beats Scissors!")
+     roundResults.textContent = "It is a tie!"
+   } else if (humanChoice === "rock" && computerChoice === "scissors" ){
+      roundResults.textContent = "You Win!, Rock beats Scissors!"
       humanScore += 1
    } else if  (humanChoice === "paper" && computerChoice === "rock"){
-      console.log("You Win! Paper beats Rock.")
+      roundResults.textContent = "You Win! Paper beats Rock."
       humanScore += 1
    } else if  (humanChoice === "scissors" && computerChoice === "paper"){
-      console.log("You Win! Scissors beats Paper.")
+      roundResults.textContent = "You Win! Scissors beats Paper."
       humanScore += 1
    } else {
-      console.log("You lose.." + computerChoice + "beats" + humanChoice + ".")
+      roundResults.textContent = "You lose.." + computerChoice + ' ' + "beats" + ' ' + humanChoice +  "."
       computerScore += 1
    }
    return scoreBoard(humanScore,computerScore);
 }
-
-   console.log(`Human:,"${humanChoice}"`);
-    console.log(`Computer:,"${computerChoice}"`);
-    console.log(humanChoice === computerChoice)
+ checkGameOver();
 }
 
+   //console.log(`Human:,"${humanChoice}"`);
+    //console.log(`Computer:,"${computerChoice}"`);
+    //console.log(humanChoice === computerChoice)
 
 
+   function checkGameOver(){
+      if (humanScore === winnerScore || computerScore === winnerScore){
+         const winner = humanScore === winnerScore ? "You win the Game!" : "Computer Wins!";
+         alert(winner)
+         buttons.forEach(button =>{
+            button.disabled = true;
+         });
+      }
+   }
 
+ function resetGame(){
+
+   humanScore = 0;
+   computerScore = 0;
+   
+   buttons.forEach(button =>{
+            button.disabled = true;
+         });
+      startButton.disabled = false;
+ }
+ resetButton.addEventListener("click", resetGame);
+ startButton.addEventListener("click", startButton);
 
  
 
 //playGame();
-
-const humanScoreContainer = document.querySelector("#humanScoreContainer");
-humanScoreContainer.style.backgroundColor = "blue";
-
-
-const humanResults = document.createElement("humanResults");
-
-humanResults.classList.add("humanResults")
-humanResults.textContent = humanScore;
-humanResults.style.color = "white"
-humanScoreContainer.appendChild(humanResults)
-
-const computerScoreContainer = document.querySelector("#computerScoreContainer");
-computerScoreContainer.style.backgroundColor = "purple";
-
-
-
-
-const computerResults = document.createElement("computerResults");
-computerResults.classList.add("computerResults")
-computerResults.textContent = computerScore;
-computerResults.style.color = "yellow";
-
-computerScoreContainer.appendChild(computerResults)
 
 
 
